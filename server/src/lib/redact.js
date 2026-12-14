@@ -2,7 +2,7 @@
 // confirm-link tokens (?t=), anything called token or code, and invite tokens,
 // which travel in the path (/join/<token>, /api/invites/<token>/accept).
 
-const SECRET_PARAMS = new Set(['device', 't', 'token', 'code']);
+const SECRET_PARAMS = new Set(['device', 't', 'token', 'code', 'ticket']);
 const SECRET_PATHS = /^(\/join\/|\/api\/invites\/)[^/?#]+/;
 
 export function redactPath(pathPart) {

@@ -8,6 +8,7 @@
 // httpError(status, code, message) makes an error the app's error handler
 // turns into { error: { code, message } } with that status.
 
+import { fleetCookieSession } from './fleet-auth.js';
 import { loadSession, readSessionToken, setSessionCookie } from './sessions.js';
 
 export class HttpError extends Error {
@@ -27,9 +28,14 @@ export function httpError(statusCode, code, message) {
 const SIGNED_OUT = "You're signed out. Please sign in again.";
 
 // Loads the session once per request and caches the result on the request.
+// With no live session, Ben's fleet-auth `fa` cookie starts one (lib/fleet-auth.js).
 export function authenticate(request, reply) {
   if (request.session !== null) return request.session;
-  const auth = loadSession(request.server.db, readSessionToken(request));
+  let auth = loadSession(request.server.db, readSessionToken(request));
+  if (!auth) {
+    const fleetToken = fleetCookieSession(request, reply);
+    auth = fleetToken ? loadSession(request.server.db, fleetToken) : null;
+  }
   if (!auth) return null;
   if (auth.renewed) setSessionCookie(reply, readSessionToken(request));
   request.session = auth.session;
