@@ -214,6 +214,7 @@ export function signinScreen(main, ctx) {
   const hint = hasPasskeyHint() || (isStandalone() && currentPlatform().os === 'ios');
   const canPasskey = passkeysSupported();
   const error = errorLine();
+  const fleetSlot = h('div', { class: 'stack' });
   let prefetch = null;
   const passkeyBtn = h('button', { type: 'button', class: `btn ${hint ? 'btn--primary' : 'btn--secondary'} btn--block`, disabled: true }, icon('key'), 'Sign in with Face ID or fingerprint');
 
@@ -251,8 +252,22 @@ export function signinScreen(main, ctx) {
     canPasskey && hint ? h('div', { class: 'stack' }, passkeyBtn, h('p', { class: 'body-text body-text--muted' }, 'Or get a code by email:')) : null,
     form,
     h('p', { class: 'body-text body-text--muted' }, ONLY_INVITED_LINE),
-    canPasskey && !hint ? h('div', { class: 'stack' }, h('p', { class: 'body-text body-text--muted' }, 'Set up Face ID or your fingerprint already?'), passkeyBtn) : null);
+    canPasskey && !hint ? h('div', { class: 'stack' }, h('p', { class: 'body-text body-text--muted' }, 'Set up Face ID or your fingerprint already?'), passkeyBtn) : null,
+    fleetSlot);
+  showFleetSignIn(fleetSlot, ctx);
   return () => prefetch?.stop();
+}
+
+// Ben's own Face ID sign-in (fleet-auth at auth.4mn.org, shared by all his
+// apps), when the server has it on. Last on the page and quiet: the family's
+// ways in above stay exactly as they were.
+function showFleetSignIn(slot, ctx) {
+  api.get('/api/auth/fleet').then((res) => {
+    if (!res?.enabled || !res.sso_base || !slot.isConnected) return;
+    const next = safeNext(ctx.url.searchParams.get('next'), location.origin);
+    const href = `${res.sso_base}?return=${encodeURIComponent(location.origin + next)}`;
+    mount(slot, h('a', { class: 'btn btn--quiet', href }, icon('faceid'), 'Ben? Sign in with Face ID'));
+  }).catch(() => {});
 }
 
 export function joinScreen(main, ctx) {

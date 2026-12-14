@@ -208,6 +208,9 @@ export function loadConfig(env = process.env, { warn } = {}) {
     vapidSubject: str(env, 'VAPID_SUBJECT', ''),
     webauthnRpId: str(env, 'WEBAUTHN_RP_ID', publicUrlObj.hostname),
     webauthnRpName: str(env, 'WEBAUTHN_RP_NAME', "Grandma's family"),
+    // fleet-auth (Ben's one Face ID sign-in at auth.4mn.org): the email of the
+    // admin it signs in as. Empty turns it off. See lib/fleet-auth.js.
+    fleetAuthUser: str(env, 'FLEET_AUTH_USER', ''),
     maxUploadBytes: int(env, 'MAX_UPLOAD_BYTES', 2 * 1024 * 1024 * 1024),
     maxVideoSeconds: int(env, 'MAX_VIDEO_SECONDS', 180),
     maxVoiceSeconds: int(env, 'MAX_VOICE_SECONDS', 60),

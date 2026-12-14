@@ -25,6 +25,8 @@ export const ICONS = {
   more: fill('<circle cx="4" cy="10" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="16" cy="10" r="2"/>'),
   bell: stroke(2.4, '<path d="M7 19.5V12a7 7 0 0 1 14 0v7.5l2 2.5H5Z"/><path d="M11.5 24.5a2.5 2.5 0 0 0 5 0"/>'),
   key: stroke(2.4, '<circle cx="9.5" cy="14" r="4.5"/><path d="M14 14h11M21 14v4M25 14v3"/>'),
+  // Face ID: corner brackets around a face (Ben's fleet-auth sign-in on /signin).
+  faceid: stroke(2.4, '<path d="M4 9.5V7a3 3 0 0 1 3-3h2.5M18.5 4H21a3 3 0 0 1 3 3v2.5M24 18.5V21a3 3 0 0 1-3 3h-2.5M9.5 24H7a3 3 0 0 1-3-3v-2.5"/><path d="M10 11v1.5M18 11v1.5M14 11v4.5h-1.2M10.5 19a5 5 0 0 0 7 0"/>'),
   copy: stroke(2.4, '<rect x="9" y="9" width="14" height="15" rx="2"/><path d="M5 19V6a2 2 0 0 1 2-2h11"/>'),
   mark: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M0 0h16L0 16z" fill="#B8862B"/></svg>',
 };
